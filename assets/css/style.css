@@ -1,0 +1,186 @@
+:root {
+  --bg: #050912;
+  --text: #e6ecf5;
+  --muted: #8a97ab;
+  --line: rgba(148, 170, 200, 0.18);
+  --glass: rgba(14, 22, 38, 0.72);
+  --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #0d1a2e 0%, #070d18 55%, var(--bg) 100%);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#scene.dragging { cursor: grabbing; }
+
+/* Node labels, positioned by script.js every frame */
+#labels { position: fixed; inset: 0; pointer-events: none; }
+.node-label {
+  position: absolute;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgba(8, 14, 26, 0.55);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+  transition: border-color 0.2s, background 0.2s;
+}
+.node-label small { font-family: var(--mono); color: var(--muted); font-size: 11px; margin-left: 6px; }
+.node-label:hover, .node-label.active { border-color: var(--c); background: rgba(8, 14, 26, 0.85); }
+
+/* Corner UI */
+.brand { position: fixed; top: 26px; left: 30px; }
+.name { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+.sub { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 8px; }
+.live { width: 7px; height: 7px; border-radius: 50%; background: #2dd4bf; box-shadow: 0 0 10px #2dd4bf; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+.looking { margin-top: 8px; font-size: 12.5px; color: #2dd4bf; }
+.list .looking { margin: 14px 0 0; font-size: 14px; }
+.updated { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--mono); font-size: 12px !important; color: var(--muted) !important; }
+.updated .live { background: #f59e0b; box-shadow: 0 0 10px #f59e0b; }
+.cta.ghost { background: none; color: var(--text); border: 1px solid var(--line); }
+.cta.ghost:hover { border-color: rgba(230, 236, 245, 0.5); }
+.list .cta { margin-top: 0; }
+.list .item p + p { margin-top: 8px; }
+.list .actions { margin-top: 16px; }
+.list .item .tags span { margin: 0; }
+.list .item .group { margin-top: 12px; }
+
+.top-links { position: fixed; top: 22px; right: 26px; display: flex; gap: 8px; }
+.pill {
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(10, 17, 30, 0.6);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, background 0.2s;
+}
+.pill:hover { border-color: rgba(230, 236, 245, 0.5); }
+#list-btn { background: var(--text); color: #0a1220; font-weight: 600; border-color: var(--text); }
+
+.caption { position: fixed; left: 30px; bottom: 30px; max-width: 280px; }
+.caption .mono { font-family: var(--mono); font-size: 12px; color: #38bdf8; margin-bottom: 4px; }
+.caption p:last-child { font-size: 15px; color: var(--muted); }
+
+.hint {
+  position: fixed;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.legend { position: fixed; right: 30px; bottom: 28px; list-style: none; display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 8px; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px var(--c); }
+
+/* Detail panel */
+.panel {
+  position: fixed;
+  top: 84px;
+  right: 26px;
+  bottom: 26px;
+  width: 380px;
+  padding: 28px 26px;
+  border-radius: 20px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+  overflow-y: auto;
+  transform: translateX(calc(100% + 40px));
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.panel.open { transform: none; }
+.close { position: absolute; top: 14px; right: 16px; font-size: 24px; color: var(--muted); line-height: 1; }
+.close:hover { color: var(--text); }
+
+.kicker { font-family: var(--mono); font-size: 12px; color: var(--c); }
+.panel h2 { font-size: 26px; letter-spacing: -0.5px; margin: 6px 0 10px; }
+.panel p { color: #b7c3d4; line-height: 1.65; font-size: 15px; }
+.panel p + p { margin-top: 12px; }
+.group { margin-top: 18px; font-family: var(--mono); font-size: 11.5px !important; color: var(--muted) !important; text-transform: uppercase; letter-spacing: 0.8px; }
+.group + .tags { margin-top: 8px; }
+.timeline { list-style: none; margin-top: 6px; border-left: 1px solid var(--line); padding-left: 18px; }
+.timeline li { position: relative; padding: 10px 0 6px; }
+.timeline li::before { content: ""; position: absolute; left: -23px; top: 16px; width: 9px; height: 9px; border-radius: 50%; background: var(--c, #e8f1ff); box-shadow: 0 0 8px var(--c, #e8f1ff); }
+.timeline .when { display: block; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.timeline b { display: block; font-size: 15px; margin: 2px 0 4px; }
+.timeline p { font-size: 14.5px !important; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.actions .cta { margin: 0; }
+.panel ul { margin: 14px 0 0 18px; color: #b7c3d4; font-size: 14.5px; line-height: 1.7; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.tags span { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; background: rgba(148, 170, 200, 0.1); color: #cdd7e4; }
+.cta {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--c);
+  color: #06101c;
+}
+.nav-row { display: flex; justify-content: space-between; margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.nav-row button:hover { color: var(--text); }
+
+/* List view for quick scanning */
+.list {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: rgba(5, 9, 18, 0.94);
+  backdrop-filter: blur(10px);
+  padding: 70px 24px 60px;
+}
+.list > div { max-width: 720px; margin: 0 auto; }
+.list h2 { font-size: 30px; letter-spacing: -0.6px; }
+.list h3 { font-family: var(--mono); font-size: 12px; color: #38bdf8; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin: 34px 0 12px; }
+.list .item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.list .item b { font-size: 16px; }
+.list .item span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 8px; }
+.list .item p { color: #b7c3d4; font-size: 14.5px; margin-top: 4px; }
+.list .item a { font-size: 13px; color: #2dd4bf; }
+.list .close { position: fixed; top: 22px; right: 28px; }
+
+@media (max-width: 720px) {
+  .brand { top: 18px; left: 18px; }
+  .top-links { top: auto; bottom: 18px; left: 12px; right: 12px; justify-content: center; gap: 6px; }
+  .pill { padding: 9px 12px; font-size: 12.5px; }
+  .looking { font-size: 11.5px; }
+  .caption, .legend { display: none; }
+  .hint { bottom: 72px; white-space: nowrap; }
+  .close { font-size: 28px; padding: 6px; top: 8px; right: 10px; }
+  .nav-row button { padding: 8px 0; }
+  .node-label { font-size: 12px; padding: 2px 8px; }
+  .node-label small { display: none; }
+  .panel { top: auto; left: 12px; right: 12px; bottom: 12px; width: auto; max-height: 62vh; padding: 24px 20px; transform: translateY(calc(100% + 30px)); }
+  .panel.open { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+.list .timeline .when { margin-left: 0; }
+.list .item > a { display: inline-block; margin-top: 10px; }
+.list .item .tags { margin-top: 10px; }

@@ -3,7 +3,7 @@
 
 const COLORS = {
   me: "#e8f1ff", skills: "#38bdf8", live: "#f59e0b",
-  done: "#2dd4bf", side: "#a78bfa", contact: "#fb7185",
+  side: "#a78bfa", contact: "#fb7185",
 };
 
 const LINKEDIN = "https://www.linkedin.com/in/zaurkhosrovov";
@@ -85,22 +85,6 @@ const NODES = [
     links: [["View on GitHub", GITHUB + "/avtosh"]],
   },
   {
-    id: "churn", label: "Customer Churn", small: "completed", color: COLORS.done, r: 0.42,
-    kicker: "machine learning · classification",
-    title: "Customer Churn",
-    body: ["Companies often lose customers without seeing it coming, and keeping a customer is cheaper than finding a new one. This model predicts which customers are likely to leave, so a business can act before they go."],
-    tags: ["Python", "pandas", "NumPy", "scikit-learn", "Exploratory data analysis", "Feature engineering", "Encoding & scaling", "Classification", "ROC-AUC", "Matplotlib", "Seaborn"],
-    links: [["View on GitHub", GITHUB + "/customer-churn"]],
-  },
-  {
-    id: "baku", label: "Baku Apartments", small: "pilot", color: COLORS.done, r: 0.42,
-    kicker: "machine learning · regression",
-    title: "Baku Apartments",
-    body: ["Apartment prices in Baku vary a lot, and it's hard to tell whether a listing is priced fairly. This project collects apartment listings and predicts a fair price from area, rooms, floor and location. Tested on a pilot sample so far."],
-    tags: ["Python", "Web scraping", "pandas", "NumPy", "Data cleaning", "Exploratory data analysis", "Feature engineering", "scikit-learn", "Regression", "Model evaluation"],
-    links: [["View on GitHub", GITHUB + "/baku-house-prices"]],
-  },
-  {
     id: "contact", label: "Contact", small: "output", color: COLORS.contact, r: 0.55, pos: [5.4, 0, 0],
     kicker: "output · get in touch",
     title: "Let's talk",
@@ -111,10 +95,10 @@ const NODES = [
 ];
 
 // Projects fan out in a ring between Skills and Contact
-const RING = ["khazri", "ishchi", "idmanchi", "baku", "churn", "avtosh"];
-const PROJECTS = ["khazri", "ishchi", "idmanchi", "avtosh", "churn", "baku"];
+const RING = ["khazri", "ishchi", "idmanchi", "avtosh"];
+const PROJECTS = ["khazri", "ishchi", "idmanchi", "avtosh"];
 // Each project sits at a slightly different stage (x) so labels never stack up
-const STAGE = [0.8, 0.4, 1.6, 2.0, 1.2, 0.0];
+const STAGE = [0.8, 0.4, 0.9, 1.9];
 RING.forEach((id, i) => {
   const a = (i / RING.length) * Math.PI * 2 + (300 * Math.PI) / 180;  // offset so no two overlap at the start
   NODES.find((n) => n.id === id).pos = [STAGE[i], Math.sin(a) * 3.5, Math.cos(a) * 3.5];

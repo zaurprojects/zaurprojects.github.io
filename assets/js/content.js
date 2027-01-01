@@ -3,7 +3,7 @@
 
 const COLORS = {
   me: "#e8f1ff", skills: "#38bdf8", live: "#f59e0b",
-  side: "#a78bfa", contact: "#fb7185",
+  done: "#2dd4bf", side: "#a78bfa", contact: "#fb7185",
 };
 
 const LINKEDIN = "https://www.linkedin.com/in/zaurkhosrovov";
@@ -50,11 +50,11 @@ const NODES = [
     ],
   },
   {
-    id: "khazri", label: "Khazri", small: "in progress", color: COLORS.live, r: 0.46,
-    kicker: "data pipeline · in progress",
+    id: "khazri", label: "Khazri", small: "completed", color: COLORS.done, r: 0.46,
+    kicker: "data pipeline · completed",
     title: "Khazri",
-    body: ["Baku's weather and air quality change fast, and there's no easy way to see when it's actually good to train outside. Khazri collects weather and air-quality forecasts for training spots around Baku, stores them in a database and works out the best hours to train. A daily Telegram alert is coming next. Named after Baku's famous north wind."],
-    tags: ["Python", "SQL", "ETL pipeline", "REST APIs", "Requests", "pandas", "Data cleaning", "Data modeling", "Scheduling", "Telegram Bot API", "Git"],
+    body: ["Baku's weather and air quality change fast, and there's no easy way to see when it's actually good to train outside. Khazri collects weather and air-quality forecasts for training spots around Baku, stores them in a database and works out the best hours to train. Named after Baku's famous north wind."],
+    tags: ["Python", "SQL", "ETL pipeline", "REST APIs", "Requests", "pandas", "Data cleaning", "Data modeling", "Scheduling", "Git"],
     updated: "Dec 2026",
     links: [["View on GitHub", GITHUB + "/khazri"]],
   },

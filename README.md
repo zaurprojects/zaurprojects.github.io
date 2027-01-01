@@ -22,19 +22,14 @@ Each node is one part of the pipeline: me as the source, my skills as the transf
 ├── index.html
 └── assets/
     ├── css/style.css     styles
-    ├── js/script.js      3D scene and all page content
+    ├── js/
+    │   ├── content.js    node and project text, links and colors
+    │   ├── scene.js      3D scene: camera, drawing, mouse control
+    │   ├── panel.js      side panel for a clicked node
+    │   ├── list.js       "View as list" page
+    │   └── main.js       starts everything
     ├── img/              favicon, link preview, screenshot
     └── cv/               CV (PDF)
 ```
 
-All text on the site lives at the top of `assets/js/script.js`, in the `NODES` list.
-
-## Run locally
-
-Open `index.html` in a browser, or start a small local server from this folder:
-
-```
-python -m http.server 8000
-```
-
-Then go to http://localhost:8000.
+The node and project text lives in `assets/js/content.js`, in the `NODES` list. The page header and link-preview text are in `index.html`.

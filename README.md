@@ -33,13 +33,3 @@ Each node is one part of the pipeline: me as the source, my skills as the transf
 ```
 
 The node and project text lives in `assets/js/content.js`, in the `NODES` list. The page header and link-preview text are in `index.html`.
-
-## Run locally
-
-Open `index.html` in a browser, or start a small local server from this folder:
-
-```
-python -m http.server 8000
-```
-
-Then go to http://localhost:8000.

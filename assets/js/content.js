@@ -17,7 +17,7 @@ const NODES = [
     title: "Zaur Khosrovov",
     body: [
       "I like working with information. With correct, trustworthy data you can build really useful things. The hard part is finding it, especially in Azerbaijan, where data is often scattered or not published in a usable form. That's what I enjoy most: finding the data, cleaning it and turning it into tools people can use.",
-      "Junior data engineer based in Baku, building my projects in public on GitHub.",
+      "Data engineer based in Baku, building my projects in public on GitHub.",
     ],
     tags: ["Baku", "Data engineering", "Python", "SQL"],
     links: [["LinkedIn", LINKEDIN]],
@@ -27,7 +27,7 @@ const NODES = [
     kicker: "experience · timeline",
     title: "Journey",
     timeline: [
-      { when: "Now", text: "Building data projects in public and looking for a junior data engineering role." },
+      { when: "Now", text: "Building data projects in public and looking for a data engineering role." },
       { when: "2024", title: "Data Engineer, VABITECH, Baku", text: "Built data pipelines that delivered the data other team members needed, and maintained the team's databases. My first job in data and my first time working with professional tools in a team. Tools: Python, SQL, relational databases." },
       { when: "2021–2025", title: "BSc Computer Engineering, Khazar University, Baku", text: "Strongest areas: Database Systems, Artificial Intelligence, Machine Learning, Digital Logic." },
     ],
@@ -88,7 +88,7 @@ const NODES = [
     id: "contact", label: "Contact", small: "output", color: COLORS.contact, r: 0.55, pos: [5.4, 0, 0],
     kicker: "output · get in touch",
     title: "Let's talk",
-    body: ["I'm looking for a junior data engineering role in Baku. The quickest way to reach me is on LinkedIn, and all my code is on GitHub."],
+    body: ["I'm looking for a data engineering role in Baku. The quickest way to reach me is on LinkedIn, and all my code is on GitHub."],
     links: [["LinkedIn", LINKEDIN], ["GitHub", GITHUB]],
     cv: true,
   },

@@ -3,7 +3,7 @@
 const listEl = document.getElementById("list");
 document.getElementById("list-body").innerHTML = `
   <h2>Zaur Khosrovov</h2>
-  <p class="looking">Open to junior data engineering roles in Baku</p>
+  <p class="looking">Open to data engineering roles in Baku</p>
   <div class="item">${byId.me.body.map((t) => `<p>${t}</p>`).join("")}</div>
   <div class="actions">
     <a class="cta" style="--c:#e8f1ff" href="${CV_FILE}" download>Download CV ↓</a>
